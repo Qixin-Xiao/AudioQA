@@ -22,7 +22,7 @@ These analyses use **executed scripted offline runs through real MCP tools**, no
 
 **Evidence.** [Complete trace](../evaluation/results/demo-20261106-091254-df1efa/failed_examples/C12/trace.jsonl), [state](../evaluation/results/demo-20261106-091254-df1efa/failed_examples/C12/state.json), [report](../evaluation/results/demo-20261106-091254-df1efa/failed_examples/C12/report.json).
 
-**Cause.** Frequency content was conflated with unwanted interference. The spectrum tool already warns that a candidate is not a root-cause diagnosis, but the scripted policy does not use intent or context. A language model could handle this distinction, but that remains unverified until a real-model run.
+**Cause.** Frequency content was conflated with unwanted interference. The spectrum tool already warns that a candidate is not a root-cause diagnosis, but the scripted policy does not use intent or context. This offline trace did not establish whether a language model would handle the distinction. The later actual-model comparison is reported separately in `INITIAL_RESULTS.md`.
 
 **Proposed change.** Separate spectral observations from final defect labels. Require user/task context before proposing a notch, and explain uncertainty when a tone could be intended. Test clean calibration tones, actual additive hum and ambiguous mixtures so context handling is not a single-case special rule.
 

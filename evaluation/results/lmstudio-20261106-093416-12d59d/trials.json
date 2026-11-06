@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "policy": "baseline",
+      "case": "C01",
+      "trial": 0,
+      "pass": false,
+      "reasons": [
+        "run_not_completed"
+      ],
+      "predicted_issues": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 3.5320000000065193,
+      "input_tokens": 774,
+      "output_tokens": 18,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093416-12d59d\\trials\\baseline\\C01\\0\\output\\20261106T173416-e108996b"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "records": [
+    {
+      "policy": "baseline",
+      "case": "C01",
+      "trial": 0,
+      "pass": false,
+      "reasons": [
+        "run_not_completed"
+      ],
+      "predicted_issues": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 3.672000000005937,
+      "input_tokens": 776,
+      "output_tokens": 18,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093517-691b7e\\trials\\baseline\\C01\\0\\output\\20261106T173517-1f69d662"
+    },
+    {
+      "policy": "baseline",
+      "case": "C06",
+      "trial": 0,
+      "pass": false,
+      "reasons": [
+        "run_not_completed",
+        "issues_expected=['hum']_actual=[]"
+      ],
+      "predicted_issues": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 61.625,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093517-691b7e\\trials\\baseline\\C06\\0\\output\\20261106T173521-c99e4c81"
+    }
+  ]
+}

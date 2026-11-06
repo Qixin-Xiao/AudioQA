@@ -4,7 +4,7 @@
 
 AudioQA helps students and junior audio/ML engineers inspect short WAV recordings, identify measurable defects, and approve limited processing. A model chooses validated tool actions from intermediate evidence. Audio is processed by DSP code, not by asking a language model to guess numerical measurements.
 
-**Current submission status:** runnable engineering prototype and scripted offline evaluation. **Actual Llama evaluation is pending** until an instruction model is loaded and served through LM Studio. Offline results are explicitly simulated and do not fulfill the complete-app real-model evaluation requirement. A local API interface alone is not evidence of a successful real-model run.
+**Current submission status:** runnable engineering prototype, scripted offline verification, and actual local-Llama evaluation. The actual comparison uses `meta-llama-3.1-8b-instruct:2` through LM Studio, 12 frozen cases, three trials per case, and both baseline/agent policies (72 runs). See the saved results for failures and limitations; an available interface alone is not treated as evidence of success.
 
 ## Start here
 
@@ -27,10 +27,10 @@ The app asks approval before creating processed audio. Open the printed HTML rep
 | Initial evaluation and baseline comparison | [Results index](docs/INITIAL_RESULTS.md), [evaluation runner](evaluation/run.py) |
 | Architecture block diagram | [Architecture](docs/ARCHITECTURE.md) |
 | Setup and evaluation commands | [Instructions](docs/SETUP_AND_EVALUATION.md) |
-| Two failed-case analyses | [Failure analysis](docs/FAILURE_ANALYSIS.md) |
+| Two actual-model failed-case analyses | [Actual failure analysis](docs/ACTUAL_FAILURE_ANALYSIS.md); [earlier scripted analysis](docs/FAILURE_ANALYSIS.md) |
 | Improvement plan | [Improvement plan](docs/IMPROVEMENT_PLAN.md) |
 | Permissions and risks | [Threat model](docs/THREAT_MODEL.md) |
-| Saved version | Git tag `v0.1.0-first-version` |
+| Saved version | Original tag `v0.1.0-first-version`; evaluated package tag `v0.1.1-first-version-evaluated` |
 | Submission readiness | [Checklist](docs/SUBMISSION_CHECKLIST.md) |
 
 ## Scope
@@ -40,6 +40,7 @@ The app asks approval before creating processed audio. Open the printed HTML rep
 - Processing: bounded gain, 50/60 Hz notch, and explicitly requested resampling. Each output is an independent alternative from the original. No overwrite, deletion, external messages, or paid services.
 - Reports: file-level model findings separated from deterministic measured flags, approval decisions, processed audio playback, raw traces, tokens, local API fees, and elapsed time.
 - V1 excludes general denoising, speech transcription, perceptual quality claims, faithful clipping reconstruction, cross-run memory and resume/recovery. Those final-version requirements are not claimed as complete.
+- Known actual-run limitation: a model can omit the user-known inspection target, preventing the agent path from exposing resampling (C05); reports can contain unsupported diagnoses (C01). These are recorded failures with proposed corrections, not silently hidden by the demo.
 
 ## Comparison with sample projects
 
@@ -47,12 +48,12 @@ The app asks approval before creating processed audio. Open the printed HTML rep
 
 **What is different?** AudioQA is specialized to short audio, deterministic DSP measurements, host approval for new audio outputs, source integrity checks, and context-sensitive interpretation of spectral candidates. No browser automation, retrieval system, or multi-agent framework is added.
 
-**What was contributed and tested?** `audio.py` implements audio measurements and bounded transforms; `engine.py` implements the validated agent loop, approval, state and trace; `mcp_server.py`/`transport.py` implement MCP integration; `model.py` connects local Llama inference; `evaluation/` implements known-defect fixtures and full-app grading. Tests cover source preservation, denied/approved writes, path restrictions, invalid model actions, local endpoint restrictions, antiphase stereo, and actual MCP round trips. Actual model decision quality still requires the pending evaluation.
+**What was contributed and tested?** `audio.py` implements audio measurements and bounded transforms; `engine.py` implements the validated agent loop, approval, state and trace; `mcp_server.py`/`transport.py` implement MCP integration; `model.py` connects local Llama inference with state-dependent action schemas; `evaluation/` implements known-defect fixtures and full-app grading. Tests cover source preservation, denied/approved writes, path restrictions, invalid model actions, local endpoint restrictions, antiphase stereo, schema constraints, and actual MCP round trips. Actual Llama decision quality is measured in the saved 72-trial comparison, including failures.
 
 ## Syllabus verification note
 
-- **Models used:** scripted `DemoModel` for offline control-logic verification; no actual project-inference LLM run is claimed in the initial snapshot. LM Studio/Llama and Ollama adapters are included. Project code/documents were drafted with Codex assistance; verify the assistant's model identifier in your app if your syllabus requires the exact authoring model name.
-- **How tested:** automated tests, genuine MCP subprocess calls, and 12 frozen synthetic cases compared across baseline/agent policies; saved results distinguish simulations from actual model runs.
-- **Known failure/limitation:** the default clipping threshold misses light clipping; a strong intended 60 Hz calibration tone can be mislabeled as hum by the scripted policy; a transient read-tool failure is not retried by that policy. Real-speech perceptual quality and real-model reliability are unverified.
+- **Models used:** actual `meta-llama-3.1-8b-instruct:2` (Meta Llama 3.1 8B Instruct, GGUF Q4_K_S) in LM Studio 0.4.28; scripted `DemoModel` for separately labeled offline verification. Project code/documents were drafted with Codex assistance; verify the assistant's model identifier in your app if your syllabus requires the exact authoring model name.
+- **How tested:** 15 automated tests, genuine MCP subprocess calls, and 12 frozen cases x three trials x two policies with the actual local model; independent input/state resets, deterministic scoring, saved results and example traces. Approval decisions during evaluation are simulated fixtures.
+- **Known failure/limitation:** unsupported model diagnoses on clean audio and lost inspection-target propagation in the agent path; default clipping/hum heuristics have further limits. The benchmark is synthetic and does not establish real-speech perceptual quality or general reliability.
 
 No credentials are committed. Generated audio is synthetic. Follow the syllabus AI-use policy and be able to explain and modify all submitted code.

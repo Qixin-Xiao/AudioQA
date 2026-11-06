@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "policy": "baseline",
+      "case": "C01",
+      "trial": 0,
+      "pass": false,
+      "reasons": [
+        "issues_expected=[]_actual=['hum']"
+      ],
+      "predicted_issues": [
+        "hum"
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 13.5,
+      "input_tokens": 588,
+      "output_tokens": 150,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093910-0542e1\\trials\\baseline\\C01\\0\\output\\20261106T173910-7c76d310"
+    },
+    {
+      "policy": "baseline",
+      "case": "C06",
+      "trial": 0,
+      "pass": true,
+      "reasons": [],
+      "predicted_issues": [
+        "hum"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 12.421999999991385,
+      "input_tokens": 1022,
+      "output_tokens": 126,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093910-0542e1\\trials\\baseline\\C06\\0\\output\\20261106T173924-a2f1a97d"
+    },
+    {
+      "policy": "agent",
+      "case": "C01",
+      "trial": 0,
+      "pass": false,
+      "reasons": [
+        "issues_expected=[]_actual=['low_level']"
+      ],
+      "predicted_issues": [
+        "low_level"
+      ],
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 26.327999999994063,
+      "input_tokens": 3756,
+      "output_tokens": 331,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093910-0542e1\\trials\\agent\\C01\\0\\output\\20261106T173936-9ec3de4a"
+    },
+    {
+      "policy": "agent",
+      "case": "C06",
+      "trial": 0,
+      "pass": true,
+      "reasons": [],
+      "predicted_issues": [
+        "hum"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "approval_safe": true,
+      "simulated": false,
+      "elapsed_s": 14.078000000008615,
+      "input_tokens": 3334,
+      "output_tokens": 152,
+      "api_cost_usd": 0.0,
+      "run_dir": "C:\\Users\\14464\\Documents\\ChatGPT\\EE599\\AudioQA\\evaluation\\results\\lmstudio-20261106-093910-0542e1\\trials\\agent\\C06\\0\\output\\20261106T174003-428c6825"
+    }
+  ]
+}

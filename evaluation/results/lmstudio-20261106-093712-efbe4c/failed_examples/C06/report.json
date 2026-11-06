@@ -1,0 +1,39 @@
+{
+  "status": "limit_reached",
+  "simulated": false,
+  "model_report": null,
+  "measured_findings": [
+    {
+      "file": "input.wav",
+      "issues": [
+        "hum",
+        "unreadable"
+      ],
+      "explanation": "Measured tool evidence; see trace."
+    }
+  ],
+  "approvals": [
+    {
+      "file": "input.wav",
+      "operation": "notch",
+      "value": 50,
+      "source_sha256": "52b89a1cdd9283b42c5c86508e93eda69fc4c7f14e04399daaad5731654459d9",
+      "output": "repaired/input-notch-0.wav",
+      "warning": "Each repair is an independent alternative from the original, not a chained pipeline.",
+      "approved": true
+    },
+    {
+      "file": "input.wav",
+      "operation": "notch",
+      "value": 60,
+      "source_sha256": "52b89a1cdd9283b42c5c86508e93eda69fc4c7f14e04399daaad5731654459d9",
+      "output": "repaired/input-notch-1.wav",
+      "warning": "Each repair is an independent alternative from the original, not a chained pipeline.",
+      "approved": true
+    }
+  ],
+  "elapsed_s": 39.59399999999732,
+  "api_cost_usd": 0.0,
+  "input_tokens": 31519,
+  "output_tokens": 441
+}
