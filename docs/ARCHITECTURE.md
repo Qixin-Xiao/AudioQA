@@ -27,6 +27,7 @@ flowchart TD
 
 - `src/audioqa/engine.py`: application-controlled loop, Pydantic report validation, tool argument checks, step/time/token limits, approval and logging.
 - `src/audioqa/model.py`: LM Studio/Ollama adapters; structured next-action proposals; a separately labeled scripted demo.
+- The LM Studio adapter constrains action-specific argument shapes and removes completed measurements from the next-step schema. It exposes only evidence-supported, user-requested repair candidates; the model still chooses which available analyses/proposals to use and interprets the final findings. Baseline inference is constrained to a final report after its fixed pipeline.
 - `src/audioqa/mcp_server.py` and `transport.py`: real MCP stdio server/client, two read-only tools. Direct mode is an offline adapter, not an MCP demonstration.
 - `src/audioqa/audio.py`: bounded DSP calculations and transformations.
 - `evaluation/run.py`: independent case fixtures, simulated approval responses, objective grader, repeated-trial summaries.

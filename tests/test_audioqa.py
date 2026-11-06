@@ -9,7 +9,7 @@ import soundfile as sf
 
 from audioqa.audio import inspect, resolve_audio, sha256, spectrum, transform
 from audioqa.engine import Runner
-from audioqa.model import DemoModel, LMStudioModel, local_url
+from audioqa.model import DemoModel, LMStudioModel, action_schema, local_url
 from audioqa.transport import connect
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
@@ -121,3 +121,23 @@ def test_real_mcp_roundtrip(tmp_path):
             with pytest.raises(RuntimeError):
                 await tools.call("inspect_audio", {"file": "../escape.wav"})
     asyncio.run(execute())
+
+
+def test_baseline_report_schema_forbids_another_measurement():
+    schema = action_schema(report_only=True)
+    assert schema["properties"]["action"]["enum"] == ["finish"]
+    assert set(schema["properties"]["arguments"]["required"]) == {"findings", "summary"}
+    branches = action_schema()["anyOf"]
+    repair = next(x for x in branches if x["properties"]["action"]["enum"] == ["propose_repair"])
+    assert set(repair["properties"]["arguments"]["required"]) == {"file", "operation", "value"}
+
+
+def test_state_schema_removes_completed_tools_and_report_only_repairs():
+    context = {"files": ["input.wav"], "repair_requested": False, "history": [
+        {"action": "inspect_audio", "arguments": {"file": "input.wav"}, "result": {"flags": ["low_level"]}},
+        {"action": "analyze_spectrum", "arguments": {"file": "input.wav"}, "result": {"hum_candidates_hz": []}}]}
+    assert action_schema(context=context)["properties"]["action"]["enum"] == ["finish"]
+    context["repair_requested"] = True
+    branches = action_schema(context=context)["anyOf"]
+    actions = [x["properties"]["action"]["enum"][0] for x in branches]
+    assert actions == ["propose_repair", "finish"]

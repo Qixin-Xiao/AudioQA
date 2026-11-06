@@ -39,6 +39,12 @@ def save_json(path: Path, data: dict):
     os.replace(temp, path)
 
 
+def describe_error(error: BaseException) -> str:
+    if isinstance(error, BaseExceptionGroup):
+        return "; ".join(describe_error(child) for child in error.exceptions)
+    return f"{type(error).__name__}: {error}"
+
+
 def validate(proposal: dict, files: list[str], target_rate: int | None) -> tuple[str, dict]:
     if not isinstance(proposal, dict) or set(proposal) != {"action", "arguments"}:
         raise ValueError("Action must contain exactly action and arguments")
@@ -232,7 +238,7 @@ class Runner:
                     self.state["status"] = "limit_reached"
         except Exception as error:
             self.state["status"] = "error"
-            self.state["error"] = f"{type(error).__name__}: {error}"
+            self.state["error"] = describe_error(error)
             self.trace("run_error", error=self.state["error"])
         self.state["elapsed_s"] = time.monotonic() - start
         self.state["run_dir"] = str(self.run_dir)
